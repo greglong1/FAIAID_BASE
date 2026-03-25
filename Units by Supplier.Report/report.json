@@ -1,0 +1,51 @@
+{
+  "config": "{\"version\":\"5.70\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY26SU02\",\"type\":2,\"version\":{\"visual\":\"2.6.0\",\"report\":\"3.1.0\",\"page\":\"2.3.0\"}}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":0,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"useEnhancedTooltips\":true,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]},\"creationSource\":\"Datamart\"}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY26SU02",
+            "path": "BaseThemes/CY26SU02.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Page 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "0fd6f799f4b7b6959df9",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"99507f5087cd2beeb465\",\"layouts\":[{\"id\":0,\"position\":{\"x\":23.31268780278408,\"y\":72.76384374808364,\"z\":0,\"width\":280.4586987183418,\"height\":241.604219047035,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Supplier Units Query.SupplierName\"},{\"queryRef\":\"Sum(Supplier Units Query.Units)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Supplier Units Query\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"SupplierName\"},\"Name\":\"Supplier Units Query.SupplierName\",\"NativeReferenceName\":\"SupplierName\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Units\"}},\"Function\":0},\"Name\":\"Sum(Supplier Units Query.Units)\",\"NativeReferenceName\":\"Sum of Units\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 241.60,
+          "width": 280.46,
+          "x": 23.31,
+          "y": 72.76,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"b7dfde662c3db7644d96\",\"layouts\":[{\"id\":0,\"position\":{\"x\":441.52817808303183,\"y\":72.76384374808364,\"z\":1000,\"width\":664.0583798368798,\"height\":411.8574845158521,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"columnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"Supplier Units Query.SupplierName\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(Supplier Units Query.Units)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Supplier Units Query\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"SupplierName\"},\"Name\":\"Supplier Units Query.SupplierName\",\"NativeReferenceName\":\"SupplierName\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Units\"}},\"Function\":0},\"Name\":\"Sum(Supplier Units Query.Units)\",\"NativeReferenceName\":\"Sum of Units\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Units\"}},\"Function\":0}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 411.86,
+          "width": 664.06,
+          "x": 441.53,
+          "y": 72.76,
+          "z": 1000.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

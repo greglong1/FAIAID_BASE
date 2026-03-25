@@ -1,0 +1,145 @@
+table Customer
+	lineageTag: 8678d99e-a390-4ba0-84f6-0e1e32cabdb7
+	sourceLineageTag: [dbo].[Customer]
+
+	column CustomerID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a06a5b7c-f920-4bf5-a61d-b589faf8f41f
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8d555cb4-d310-4224-a395-daa5b12155fc
+		sourceLineageTag: Address
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 4a400586-353b-43f9-9e7a-6bc721b38a94
+		sourceLineageTag: Age
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandAffinity
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9468e314-bc5d-423b-8471-7d7cb16b372f
+		sourceLineageTag: BrandAffinity
+		summarizeBy: none
+		sourceColumn: BrandAffinity
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ed7ce853-f530-4ea7-bdb0-62e3a3d7be3c
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 232f1e53-3ba6-4e91-8e63-fe0de66db107
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 589bb3e5-b8b6-467a-9c9f-2fe4b2ab1674
+		sourceLineageTag: FullName
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Generation
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0c508e67-27d1-4c16-9218-c039da0437ec
+		sourceLineageTag: Generation
+		summarizeBy: none
+		sourceColumn: Generation
+
+		annotation SummarizationSetBy = Automatic
+
+	column InterestAffinity1
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3fc5b936-e6a5-4d62-a2a6-526a964404d1
+		sourceLineageTag: InterestAffinity1
+		summarizeBy: none
+		sourceColumn: InterestAffinity1
+
+		annotation SummarizationSetBy = Automatic
+
+	column InterestAffinity2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fdd0978b-6b88-4144-a262-58e3c786174c
+		sourceLineageTag: InterestAffinity2
+		summarizeBy: none
+		sourceColumn: InterestAffinity2
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResellerID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 04bd77c1-c878-4291-add5-e89137553937
+		sourceLineageTag: ResellerID
+		summarizeBy: none
+		sourceColumn: ResellerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 90f94e4f-51ad-473c-bcd3-5d4c104f0dcf
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZipCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 10e48857-8d29-418f-83c3-f8f4e2c24855
+		sourceLineageTag: ZipCode
+		summarizeBy: none
+		sourceColumn: ZipCode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customer = entity
+		mode: directLake
+		source
+			entityName: Customer
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

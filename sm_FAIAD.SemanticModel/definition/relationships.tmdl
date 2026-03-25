@@ -1,0 +1,42 @@
+relationship 242fae01-3111-850a-aebf-337fb0ebacba
+	fromColumn: Sales.ResellerID
+	toColumn: Reseller.ResellerID
+
+relationship ddf7ba11-ef82-cced-2177-792e0d59f7f2
+	fromColumn: Sales.InvoiceDate
+	toColumn: Date.Date
+
+relationship 42df38d5-668e-325c-7b89-e973a199a27a
+	fromColumn: Sales.StockItemID
+	toColumn: Product.StockItemID
+
+relationship d6f5b253-3733-6623-61d2-70d422a471d3
+	fromColumn: Sales.SalespersonPersonID
+	toColumn: People.PersonID
+
+relationship 57cbd1e9-d3e1-d007-acbc-0c96794d7056
+	crossFilteringBehavior: bothDirections
+	fromColumn: Product.SupplierID
+	toColumn: Supplier.SupplierID
+
+relationship 9494cf6a-72f7-c161-3789-a2f4a3528c09
+	crossFilteringBehavior: bothDirections
+	fromColumn: Geo.CityID
+	toColumn: Reseller.PostalCityID
+
+relationship c0b4f1e5-0f19-0b8b-1b2d-188234dc814f
+	fromColumn: Customer.ResellerID
+	toColumn: Reseller.ResellerID
+
+relationship 1d0b7b86-4cf0-80c4-d916-5bf34363a30a
+	fromColumn: PO.OrderDate
+	toColumn: Date.Date
+
+relationship 01674d44-e7b1-61e8-cd09-1d9f1ff95d5c
+	fromColumn: PO.StockItemID
+	toColumn: Product.StockItemID
+
+relationship 8e218697-675a-6519-49ea-a4e331a19421
+	fromColumn: PO.ContactPersonID
+	toColumn: People.PersonID
+

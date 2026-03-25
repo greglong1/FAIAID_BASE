@@ -1,0 +1,235 @@
+table Sales
+	lineageTag: 207aacd5-658d-47da-a774-2398b7141256
+	sourceLineageTag: [dbo].[Sales]
+
+	measure Sales = SUM ( Sales[Sales Amount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f3114e2e-0f8b-4ba4-ae43-ddbe8791eb74
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Units = SUM('Sales'[Quantity])
+		formatString: #,0
+		lineageTag: a8573ea5-e432-4f1f-bfe9-bd9cef8bae42
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Sales Orders' = DISTINCTCOUNT('Sales'[InvoiceID])
+		formatString: #,0
+		lineageTag: 2241b19a-fe0a-4908-9b9e-8e7cd7efd907
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg Order' = DIVIDE([Sales], [Sales Orders])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 57b2231b-b61f-4bc9-9c1c-b2aa7dea7068
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure GM = SUM('Sales'[LineProfit])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f6200efa-1f9e-4fb3-ad4c-8bb63e66e258
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure GM% = DIVIDE([GM], [Sales])
+		formatString: 0%;-0%;0%
+		lineageTag: 74cf121c-fe8e-414b-88b9-5535171e3485
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'No of Customers' = COUNTROWS(Customer)
+		formatString: #,0
+		lineageTag: aeca9823-d195-4336-bf33-52d2a4315988
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Sales Var %' = ```
+			
+			var priormth = CALCULATE([Sales], PREVIOUSMONTH('Date'[Date])) 
+			RETURN DIVIDE([Sales]-priormth, priormth)
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 1e6c68d9-39d7-42c6-bfec-7c0e76b4bac2
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column InvoiceLineID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 410624d8-2205-4716-b214-f6920f166940
+		sourceLineageTag: InvoiceLineID
+		summarizeBy: count
+		sourceColumn: InvoiceLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 3cad43f2-e7b6-48de-93b4-e268c657d24b
+		sourceLineageTag: InvoiceID
+		summarizeBy: count
+		sourceColumn: InvoiceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 188ea294-d9f1-44a3-81fd-ac41c40a446a
+		sourceLineageTag: StockItemID
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: ad5b854c-c04d-4d48-a770-321da7fe828d
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 8ce7ce9f-059c-4758-890b-b60303fe8a45
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TaxRate
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 26566090-da1d-47c7-8b5a-54bcdc3b51a5
+		sourceLineageTag: TaxRate
+		summarizeBy: sum
+		sourceColumn: TaxRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column TaxAmount
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 3651292c-d39f-4462-892c-74f8fb0cc1ae
+		sourceLineageTag: TaxAmount
+		summarizeBy: sum
+		sourceColumn: TaxAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineProfit
+		dataType: double
+		sourceProviderType: float
+		lineageTag: fda2d2a5-6c19-4d07-b224-1331a2b34eb6
+		sourceLineageTag: LineProfit
+		summarizeBy: sum
+		sourceColumn: LineProfit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExtendedPrice
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 7963fc56-2250-4c10-9721-31b49c0a3be0
+		sourceLineageTag: ExtendedPrice
+		summarizeBy: sum
+		sourceColumn: ExtendedPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ResellerID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7b504dd7-91bc-44bf-b626-b031b74be36f
+		sourceLineageTag: ResellerID
+		summarizeBy: none
+		sourceColumn: ResellerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalespersonPersonID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 4e460e19-ad3f-412d-9332-8c8819802a83
+		sourceLineageTag: SalespersonPersonID
+		summarizeBy: none
+		sourceColumn: SalespersonPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: ea6dec95-8b2e-4712-825e-97a1034154ce
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Amount'
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 55e4ec2e-ebe9-4200-81b7-5812dcf935fb
+		sourceLineageTag: Sales Amount
+		summarizeBy: sum
+		sourceColumn: Sales Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Sales = entity
+		mode: directLake
+		source
+			entityName: Sales
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

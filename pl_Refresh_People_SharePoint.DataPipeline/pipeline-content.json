@@ -1,0 +1,148 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Until",
+        "typeProperties": {
+          "expression": {
+            "value": "@or(equals(variables('varCounter'),3),equals(variables('varIsSuccess'), variables('varSuccess')))",
+            "type": "Expression"
+          },
+          "timeout": "0.12:00:00",
+          "activities": [
+            {
+              "type": "RefreshDataflow",
+              "typeProperties": {
+                "dataflowId": "b0af11d7-211c-b0c6-4408-e79fa89d7a1a",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "notifyOption": "NoNotification",
+                "dataflowType": "DataflowFabric"
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 3,
+                "retryIntervalInSeconds": 600,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "dfactivity_People_SharePoint",
+              "description": "Dataflow activity to refresh df_People_Sharepoint dataflow",
+              "dependsOn": []
+            },
+            {
+              "type": "SetVariable",
+              "typeProperties": {
+                "variableName": "varIsSuccess",
+                "value": {
+                  "value": "@variables('varSuccess')",
+                  "type": "Expression"
+                }
+              },
+              "policy": {
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "set_varIsSuccess",
+              "dependsOn": [
+                {
+                  "activity": "dfactivity_People_SharePoint",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SetVariable",
+              "typeProperties": {
+                "variableName": "varTempCounter",
+                "value": {
+                  "value": "@add(variables('varCounter'),1)",
+                  "type": "Expression"
+                }
+              },
+              "policy": {
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "set_varTempCounter",
+              "dependsOn": [
+                {
+                  "activity": "dfactivity_People_SharePoint",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SetVariable",
+              "typeProperties": {
+                "variableName": "varCounter",
+                "value": {
+                  "value": "@variables('varTempCounter')",
+                  "type": "Expression"
+                }
+              },
+              "policy": {
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "set_varCounter",
+              "dependsOn": [
+                {
+                  "activity": "set_varTempCounter",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "Wait",
+              "typeProperties": {
+                "waitTimeInSeconds": {
+                  "value": "@if(\n            greater(variables('varCounter'), 1),\n            if(equals(variables('varCounter'), 2),\n                mul(variables('varWaitTime'),15 ), \n                mul(variables('varWaitTime'), 0)\n            ),\n            mul(variables('varWaitTime'),5 )\n        )",
+                  "type": "Expression"
+                }
+              },
+              "name": "wait_onFailure",
+              "dependsOn": [
+                {
+                  "activity": "set_varCounter",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "name": "Until1",
+        "dependsOn": []
+      }
+    ],
+    "variables": {
+      "varCounter": {
+        "type": "Integer",
+        "defaultValue": 0
+      },
+      "varTempCounter": {
+        "type": "Integer",
+        "defaultValue": 0
+      },
+      "varIsSuccess": {
+        "type": "String",
+        "defaultValue": "No"
+      },
+      "varSuccess": {
+        "type": "String",
+        "defaultValue": "Yes"
+      },
+      "varWaitTime": {
+        "type": "Integer",
+        "defaultValue": 60
+      }
+    }
+  }
+}

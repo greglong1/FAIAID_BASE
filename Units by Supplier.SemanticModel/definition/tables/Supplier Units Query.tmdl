@@ -1,0 +1,34 @@
+table 'Supplier Units Query'
+	lineageTag: e21e03f0-5a21-4482-a3a1-7477ef29aea0
+
+	column SupplierName
+		dataType: string
+		lineageTag: ae2b6193-fd5f-421b-887a-6a318c1876d1
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Units
+		dataType: int64
+		formatString: 0
+		lineageTag: 4879284c-fd26-4f5a-b61a-d48bc1ede912
+		summarizeBy: sum
+		sourceColumn: Units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Supplier Units Query' = m
+		mode: directQuery
+		source =
+				let
+				    sqlNativeQuery = Value.NativeQuery(Sql.Database("snqeajludl3ufhcvoazj6tzjgq-wtz22gju33senktw53zofof7hi.datawarehouse.fabric.microsoft.com", "lh_FAIAD"),  "SELECT su.SupplierName, SUM(Quantity) as Units
+				FROM dbo.Sales s
+				JOIN dbo.Product p on p.StockItemID = s.StockItemID
+				JOIN dbo.Supplier su on su.SupplierID = p.SupplierID
+				GROUP BY su.SupplierName")
+				in
+				    sqlNativeQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,158 @@
+[
+  {
+    "name": "States",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Application.StateProvinces"
+      }
+    }
+  },
+  {
+    "name": "ProductItemGroup",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Warehouse.StockItemStockGroups"
+      }
+    }
+  },
+  {
+    "name": "ProductItem",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Warehouse.StockItems"
+      }
+    }
+  },
+  {
+    "name": "ProductGroups",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Warehouse.StockGroups"
+      }
+    }
+  },
+  {
+    "name": "InvoicesMay",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Sales.Invoices_May"
+      }
+    }
+  },
+  {
+    "name": "Invoices",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Sales.Invoices"
+      }
+    }
+  },
+  {
+    "name": "InvoiceLineItems",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Sales.InvoiceLines"
+      }
+    }
+  },
+  {
+    "name": "Date",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/DateDim"
+      }
+    }
+  },
+  {
+    "name": "Customers",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Sales.Customers"
+      }
+    }
+  },
+  {
+    "name": "Customer",
+    "path": "/Tables",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/Customer",
+        "itemId": "11b683a9-0ec7-4582-98a4-01173fdd2751",
+        "workspaceId": "e05dd9fb-927a-43c8-b6a8-bbb162ac1f86"
+      }
+    }
+  },
+  {
+    "name": "Countries",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Application.Countries"
+      }
+    }
+  },
+  {
+    "name": "Cities",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Application.Cities"
+      }
+    }
+  },
+  {
+    "name": "BuyingGroups",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "6bf0b191-1b8d-4563-88a7-071e31414c71",
+        "location": "https://stvnextblobstorage.dfs.core.windows.net",
+        "subpath": "/fabrikam-sales/Delta-Parquet-Format-FY25/Sales.BuyingGroups"
+      }
+    }
+  }
+]

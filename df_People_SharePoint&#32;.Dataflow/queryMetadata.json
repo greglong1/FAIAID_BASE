@@ -1,0 +1,34 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Dataflow 1",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "People": {
+      "queryId": "61556418-bbc0-4272-8081-72e9f92453f3",
+      "queryName": "People",
+      "loadEnabled": false
+    },
+    "DefaultDestination": {
+      "queryId": "2c6a67b0-b9c0-4537-bed2-049115ee1a79",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"d67f1f47-f719-47f9-bfe8-d856a359119e\",\"DatasourceId\":\"b29f9d00-d1ee-4cdd-ba25-7826e2ba0f4b\"}"
+    },
+    {
+      "path": "https://faiad2024.sharepoint.com/sites/Fabrikam_HR",
+      "kind": "SharePoint",
+      "connectionId": "{\"ClusterId\":\"d67f1f47-f719-47f9-bfe8-d856a359119e\",\"DatasourceId\":\"33b1d052-aee7-49f7-9d73-6353461b8981\"}"
+    }
+  ]
+}

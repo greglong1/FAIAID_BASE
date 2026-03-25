@@ -1,0 +1,147 @@
+table Reseller
+	lineageTag: 0aecbe3e-43a3-4629-be4b-7fa17796fa9e
+	sourceLineageTag: [dbo].[Reseller]
+
+	column ResellerID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: fa0deebc-aba9-4fd6-8f10-9f6bd4bb2826
+		sourceLineageTag: ResellerID
+		summarizeBy: none
+		sourceColumn: ResellerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResellerName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1d53d987-389d-4fa7-8a27-b54d11b6d752
+		sourceLineageTag: ResellerName
+		summarizeBy: none
+		sourceColumn: ResellerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCityID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: cb134be6-9fee-46ff-bc32-c3dda379c8e9
+		sourceLineageTag: PostalCityID
+		summarizeBy: none
+		sourceColumn: PostalCityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhoneNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d3cdd4a1-01fb-4f8e-b50c-cd70756d39e9
+		sourceLineageTag: PhoneNumber
+		summarizeBy: none
+		sourceColumn: PhoneNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaxNumber
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c530bb46-e69e-4aca-b0e0-403de6ec20d4
+		sourceLineageTag: FaxNumber
+		summarizeBy: none
+		sourceColumn: FaxNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WebsiteURL
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5fcb3629-8429-45cc-9a86-839584e1007b
+		sourceLineageTag: WebsiteURL
+		summarizeBy: none
+		sourceColumn: WebsiteURL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryAddressLine1
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 08584484-2257-46ba-bddb-8a28bd6c2416
+		sourceLineageTag: DeliveryAddressLine1
+		summarizeBy: none
+		sourceColumn: DeliveryAddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryAddressLine2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2f30959f-30b0-41d8-ba38-ae4d97c7f457
+		sourceLineageTag: DeliveryAddressLine2
+		summarizeBy: none
+		sourceColumn: DeliveryAddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryPostalCode
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0472f10d-35da-4e02-9aa9-83423db040cb
+		sourceLineageTag: DeliveryPostalCode
+		summarizeBy: count
+		sourceColumn: DeliveryPostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalAddressLine1
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8c3f240e-bd63-4fe9-bdb3-7c0fb09c82db
+		sourceLineageTag: PostalAddressLine1
+		summarizeBy: none
+		sourceColumn: PostalAddressLine1
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalAddressLine2
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aecda3ee-74b5-4eaa-b28a-7c48946d8480
+		sourceLineageTag: PostalAddressLine2
+		summarizeBy: none
+		sourceColumn: PostalAddressLine2
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalPostalCode
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: d79fdd23-b3e8-46f6-bfab-b89b7aeaea9b
+		sourceLineageTag: PostalPostalCode
+		summarizeBy: count
+		sourceColumn: PostalPostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResellerCompany
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5701e15e-f235-4470-8878-3e834082a03c
+		sourceLineageTag: ResellerCompany
+		summarizeBy: none
+		sourceColumn: ResellerCompany
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reseller = entity
+		mode: directLake
+		source
+			entityName: Reseller
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,41 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Supplier_TEST",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "SupplierCategories": {
+      "queryId": "1deb53cb-44f3-44ed-a4b4-ddcf689807a3",
+      "queryName": "SupplierCategories",
+      "loadEnabled": false
+    },
+    "Suppliers": {
+      "queryId": "e351e9ce-3dba-4e5f-8d8f-68be65e91307",
+      "queryName": "Suppliers",
+      "loadEnabled": false
+    },
+    "Supplier": {
+      "queryId": "4ae4e941-1c7b-4681-a812-8fc9a8f1a2e5",
+      "queryName": "Supplier"
+    },
+    "PO": {
+      "queryId": "10b98fbf-b692-4189-b8d0-9f17c862666c",
+      "queryName": "PO"
+    },
+    "POLineItems": {
+      "queryId": "3298759b-9fdc-4e3b-92cd-55995a913264",
+      "queryName": "POLineItems",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "dlhdzca-bab11165.snowflakecomputing.com;READONLY",
+      "kind": "Snowflake",
+      "connectionId": "{\"ClusterId\":\"d67f1f47-f719-47f9-bfe8-d856a359119e\",\"DatasourceId\":\"2afd31b3-1fa9-4850-8ffe-d048d1fb2aae\"}"
+    }
+  ]
+}

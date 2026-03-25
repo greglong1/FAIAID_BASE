@@ -1,0 +1,65 @@
+table Supplier
+	lineageTag: 730cbb7c-cb87-4491-b4e4-1c6ebe182ac2
+	sourceLineageTag: [dbo].[Supplier]
+
+	column SupplierID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: db66ab33-c0c8-453d-bf96-674d14b9bb23
+		sourceLineageTag: SupplierID
+		summarizeBy: none
+		sourceColumn: SupplierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d7f972e9-baa9-4ea9-9366-c17c2307ddc9
+		sourceLineageTag: SupplierName
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierCategoryID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: cf4683e0-5b87-4aed-9885-a7e96c216975
+		sourceLineageTag: SupplierCategoryID
+		summarizeBy: none
+		sourceColumn: SupplierCategoryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WebsiteURL
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0340ab93-81f2-4c89-9090-75277483c18a
+		sourceLineageTag: WebsiteURL
+		summarizeBy: none
+		sourceColumn: WebsiteURL
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierCategoryName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fc3defb1-f667-4b37-a04f-dcd1b569c708
+		sourceLineageTag: SupplierCategoryName
+		summarizeBy: none
+		sourceColumn: SupplierCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Supplier = entity
+		mode: directLake
+		source
+			entityName: Supplier
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

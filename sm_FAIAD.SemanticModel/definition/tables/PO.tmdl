@@ -1,0 +1,103 @@
+table PO
+	lineageTag: bc5b919f-b737-4a6a-afbe-8d93a609a610
+	sourceLineageTag: [dbo].[PO]
+
+	column PurchaseOrderID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: eb2c64e5-1f23-4476-ad64-1a56ec4eb553
+		sourceLineageTag: PurchaseOrderID
+		summarizeBy: count
+		sourceColumn: PurchaseOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 9d59f66d-e699-4f11-a241-1d1ba20c94df
+		sourceLineageTag: OrderDate
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactPersonID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 8064b58b-784b-45f6-821d-3e6b1362aa4b
+		sourceLineageTag: ContactPersonID
+		summarizeBy: none
+		sourceColumn: ContactPersonID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedDeliveryDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: f516fa71-092b-49b1-8cc8-f9504df6cd33
+		sourceLineageTag: ExpectedDeliveryDate
+		summarizeBy: none
+		sourceColumn: ExpectedDeliveryDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseOrderLineID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: f19ccee7-2718-4de2-818e-1f418a64e397
+		sourceLineageTag: PurchaseOrderLineID
+		summarizeBy: count
+		sourceColumn: PurchaseOrderLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockItemID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 4cb2134a-54ee-4f1b-bd91-e91cba7c568a
+		sourceLineageTag: StockItemID
+		summarizeBy: none
+		sourceColumn: StockItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderedOuters
+		dataType: double
+		sourceProviderType: decimal(34, 6)
+		lineageTag: 1898d784-8826-4e9b-bdca-8682f7656f63
+		sourceLineageTag: OrderedOuters
+		summarizeBy: sum
+		sourceColumn: OrderedOuters
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExpectedUnitPricePerOuter
+		dataType: double
+		sourceProviderType: decimal(34, 6)
+		lineageTag: 33524018-8a14-43dd-bada-1bf8b14e3d07
+		sourceLineageTag: ExpectedUnitPricePerOuter
+		summarizeBy: sum
+		sourceColumn: ExpectedUnitPricePerOuter
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PO = entity
+		mode: directLake
+		source
+			entityName: PO
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,157 @@
+table Geo
+	lineageTag: 1aaf2915-8aab-410f-8093-7e38898f6a5d
+	sourceLineageTag: [dbo].[Geo]
+
+	column CityID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: b71ff315-5021-493c-b82a-acfb93b90a85
+		sourceLineageTag: CityID
+		summarizeBy: none
+		sourceColumn: CityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CityName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3d84a6da-fdad-4eb6-a064-693c3c06af20
+		sourceLineageTag: CityName
+		summarizeBy: none
+		sourceColumn: CityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestRecordedPopulation
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 92aa0cd1-e878-4986-bb13-f51ba5851a5b
+		sourceLineageTag: LatestRecordedPopulation
+		summarizeBy: sum
+		sourceColumn: LatestRecordedPopulation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StateProvinceCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9204e07d-2d41-46b9-b101-385037dd8f9c
+		sourceLineageTag: StateProvinceCode
+		summarizeBy: none
+		sourceColumn: StateProvinceCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvinceName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 274d6b73-9eeb-448a-82c7-ae35f1e04337
+		sourceLineageTag: StateProvinceName
+		summarizeBy: none
+		sourceColumn: StateProvinceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesTerritory
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: badb1d89-234c-493f-85ff-0e8b1ac1eb6a
+		sourceLineageTag: SalesTerritory
+		summarizeBy: none
+		sourceColumn: SalesTerritory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b409f416-54fd-438a-8f45-da63b53e10e9
+		sourceLineageTag: CountryName
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FormalName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d1d1db34-f6d7-4620-a77f-ee6b6a01c46d
+		sourceLineageTag: FormalName
+		summarizeBy: none
+		sourceColumn: FormalName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsoAlpha3Code
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4ad57964-6cb0-4d1c-8c9f-ff4113537074
+		sourceLineageTag: IsoAlpha3Code
+		summarizeBy: none
+		sourceColumn: IsoAlpha3Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsoNumericCode
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 4c8f0153-8420-47fc-84d1-98666e3fc60b
+		sourceLineageTag: IsoNumericCode
+		summarizeBy: count
+		sourceColumn: IsoNumericCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 15623511-2b23-421d-af08-9ec5c73ba5d1
+		sourceLineageTag: CountryType
+		summarizeBy: none
+		sourceColumn: CountryType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 16dcbe03-98a1-48d2-b9c0-7db93c018740
+		sourceLineageTag: Continent
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 907c2160-bb70-426f-b8b2-5bdfd4bfc756
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subregion
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dbcafe7e-76e7-47f2-8715-d321859306d6
+		sourceLineageTag: Subregion
+		summarizeBy: none
+		sourceColumn: Subregion
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Geo = entity
+		mode: directLake
+		source
+			entityName: Geo
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
