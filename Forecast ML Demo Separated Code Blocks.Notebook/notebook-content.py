@@ -71,7 +71,7 @@ monthly_df = df.withColumn("Month", month("InvoiceDate"))\
 # CELL ********************
 
 # Display step for debug - GL inserted
-# display(monthly_df)
+display(monthly_df)
 
 # METADATA ********************
 
@@ -106,7 +106,7 @@ future = model.make_future_dataframe(periods=12, freq='M')
 # CELL ********************
 
 # Forecast
-#forecast = model.predict(future)
+forecast = model.predict(future)
 
 # Plotting the forecast
 model.plot(forecast)
